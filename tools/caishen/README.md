@@ -10,7 +10,7 @@ Needs Python with `numpy numba scipy scikit-image pillow fonttools brotli bpy` (
 | `sculpt.py`, `sculpt_run.py` (`sdf.py`) | statue, lions, dragons, cat, props, as signed distance fields turned into meshes |
 | `temple.py` (`geo.py`), `blend.py` | the temple and street, assembled in code |
 | `bake.py` | two light bakes per vertex: sky + sun bounce, lamps + neon |
-| `pack.py` | `site.bin` / `site.json`, the compressed mesh pack |
+| `pack.py` | `site.txt` / `site.json`, the compressed mesh pack |
 | `hand.py` | the rigged hand, `hand.json` |
 | `fonts.py` | font subsets; **run it again after changing any Chinese text** |
 

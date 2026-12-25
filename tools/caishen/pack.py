@@ -1,5 +1,5 @@
-"""Quantise geometry + baked light into assets/site.bin (raw deflate) and assets/site.json. Loader: public/caishen/js/pack.js"""
-import os, json, zlib, numpy as np
+"""Quantise geometry + baked light into assets/site.txt (base64 of raw deflate) and assets/site.json. Loader: public/caishen/js/pack.js"""
+import base64, os, json, zlib, numpy as np
 import temple as T
 from texlib import OUT
 baked = np.load(os.path.join(T.WORK, 'baked.npz')); blob = bytearray()
@@ -30,5 +30,5 @@ B, P = T.build(), T.props(); site = [part(g, m, baked['A:' + g], baked['B:' + g]
 props = {n: [part(g, m, np.repeat(baked[f'AO:{n}:{g}'][:, None], 3, 1), np.zeros((len(m[0]), 3))) for g, m in p.items()] for n, p in P.items()}
 sun = np.load(os.path.join(T.WORK, 'sky.npz'))['sun']; anchors = {k: ([flip(q) for q in v] if k != 'palms' else v) for k, v in T.ANCHOR.items()}
 json.dump(dict(site=site, props=props, anchors=anchors, solids=[[a, -d, c, -b] for a, b, c, d in T.SOLID], sun=r5(flip(sun)), signs=T.SIGNS), open(os.path.join(OUT, 'site.json'), 'w'), separators=(',', ':'))
-c = zlib.compressobj(9, zlib.DEFLATED, -15); z = c.compress(bytes(blob)) + c.flush(); open(os.path.join(OUT, 'site.bin'), 'wb').write(z)
+c = zlib.compressobj(9, zlib.DEFLATED, -15); z = c.compress(bytes(blob)) + c.flush(); open(os.path.join(OUT, 'site.txt'), 'wb').write(base64.b64encode(z))
 print(f'{sum(s["v"] for s in site)} site verts, raw {len(blob) / 1e6:.1f} MB -> {len(z) / 1e6:.2f} MB, json {os.path.getsize(os.path.join(OUT, "site.json")) // 1024} KB')

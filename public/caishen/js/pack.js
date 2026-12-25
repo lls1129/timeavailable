@@ -1,4 +1,4 @@
-// Reads assets/site.bin (raw-deflate, delta + byte-plane coded). Written by tools/caishen/pack.py.
+// Reads assets/site.txt (base64 of raw-deflate, delta + byte-plane coded; text because some hosts will not serve unknown binary types). Written by tools/caishen/pack.py.
 import * as THREE from '../vendor/three.module.min.js';
 
 export async function fetchBytes(url, onBytes) {
@@ -10,10 +10,15 @@ export async function fetchBytes(url, onBytes) {
   return new Blob(parts).arrayBuffer();
 }
 
+function unbase64(buf) {
+  const s = new TextDecoder('latin1').decode(buf); if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
+  const b = atob(s), out = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out;
+}
+
 export async function loadPack(base, onBytes) {
   const [json, bin] = await Promise.all([
     fetchBytes(base + 'site.json', onBytes).then((b) => JSON.parse(new TextDecoder().decode(b))),
-    fetchBytes(base + 'site.bin', onBytes),
+    fetchBytes(base + 'site.txt', onBytes).then(unbase64),
   ]);
   const raw = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
   json.site = json.site.map((p) => geometry(p, raw));
