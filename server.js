@@ -89,7 +89,7 @@ function readJson(req) {
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.bin': 'application/octet-stream', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
 };
 function serveFile(res, file, status = 200) {
   const ext = path.extname(file);
@@ -113,6 +113,10 @@ function serveStatic(req, res, url) {
   const file = path.normalize(path.join(PUBLIC_DIR, p));
   if (!file.startsWith(PUBLIC_DIR + path.sep)) return send(res, 404, 'Not found');
   fs.stat(file, (err, st) => {
+    if (st?.isDirectory()) { // /caishen/ → /caishen/index.html, as static hosts do
+      if (p.endsWith('/')) return fs.existsSync(path.join(file, 'index.html')) ? serveFile(res, path.join(file, 'index.html')) : serveFile(res, path.join(PUBLIC_DIR, '404.html'), 404);
+      res.writeHead(302, { Location: './' + path.basename(p) + '/', ...api.SECURITY_HEADERS }); return res.end();
+    }
     if (err || !st.isFile()) return serveFile(res, path.join(PUBLIC_DIR, '404.html'), 404);
     serveFile(res, file);
   });

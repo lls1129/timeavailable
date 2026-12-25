@@ -143,6 +143,14 @@ Put it behind HTTPS (Caddy, nginx + certbot, Cloudflare…) — Google sign-in r
 
 `slots` is an object mapping slot epoch (ms) → `1` (available) or `2` (if needed). Anything not in the poll's grid is dropped.
 
+## Bonus: 拜财神, a temple mini game
+
+`public/caishen/` is a self-contained first-person 3D game, served at `/caishen/` by all three hosting modes and not linked from the scheduler. Walk through a God of Wealth temple on a neon seafront and do the rites by hand: wash, light incense, three bows, plant it, stack offerings, kowtow to the beat, draw a fortune, plus seven side rites and a finale. Mouse and keyboard or touch; no build step, no network calls, best score kept in `localStorage`.
+
+- `js/` is plain ES modules (`main.js` runs the loop; each rite is a generator in `rites-main.js` / `rites-side.js`). `vendor/` holds Three.js (MIT), `fonts/` subsets of Ma Shan Zheng and Barlow Condensed (OFL).
+- `assets/` is generated: see `tools/caishen/README.md`.
+- `PORT=3000 node server.js`, then `node test/caishen.js` plays the whole game with a bot (needs Playwright).
+
 ## License
 
 MIT

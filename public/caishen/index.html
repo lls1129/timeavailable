@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>拜财神 Wealth Temple</title>
+<meta name="claude:search" content="拜财神 (Bai Cai Shen) is a first-person 3D mini game set in a realistic seaside temple of the Chinese God of Wealth, from golden hour to neon night. Wash your hands, light incense, bow, stack offerings, kowtow to the wooden fish, shake fortune sticks, ring the bell, play the drum, toss coins, set off firecrackers and pet the temple cat. Works with mouse and keyboard or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0c1f">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D temple"></canvas>
+<div id="vig"></div>
+<main id="ui">
+  <section id="hud" hidden>
+    <div id="goal"><span class="k"><b id="gN">0</b>/7 主线 <i>Main rites</i></span><strong id="gZh"></strong><em id="gEn"></em></div>
+    <div id="purse"><b id="cash">0</b><span id="stars" aria-label="Luck"></span><span id="gain"></span></div>
+    <canvas id="map" width="320" height="320" aria-hidden="true"></canvas>
+    <button id="menuB" class="ib" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div id="cross"></div>
+    <button id="prompt" hidden><kbd>E</kbd><span><b></b><i></i></span></button>
+    <button id="baiB" class="round" aria-label="Bow">拜</button>
+    <div id="stick"><i></i></div>
+  </section>
+  <section id="rite" hidden>
+    <header><h2 id="rZh"></h2><p id="rEn"></p><div id="pips"></div></header>
+    <div id="cur"></div>
+    <svg id="beat" viewBox="-100 -100 200 200" hidden><circle r="46" class="t"/><circle id="beatR" r="96" class="r"/></svg>
+    <canvas id="lane" hidden></canvas>
+    <div id="meter" hidden><i id="mZone"></i><b id="mFill"></b><span id="mTxt"></span></div>
+    <button id="leave" class="pill"><kbd>Q</kbd> 离开 <i>Leave</i></button>
+  </section>
+  <div id="sub" role="status" aria-live="polite"><p></p><em></em></div>
+  <div id="pops"></div>
+  <section id="banner" hidden><p class="seal">礼成</p><h2></h2><em></em><div class="st"></div><strong></strong></section>
+  <section id="modal" hidden></section>
+  <section id="title" hidden>
+    <h1><span>拜财神</span></h1>
+    <p class="tag">Wealth Temple <i>·</i> 诚心一拜，财源滚滚来</p>
+    <button id="start"><b>进庙拜拜</b><i>Enter the temple</i></button>
+    <div class="how" id="how"></div>
+    <p class="best" id="best"></p>
+  </section>
+  <section id="load"><div class="coin"></div><p id="loadT">正在点灯 <i>Lighting the lanterns</i></p><div class="bar"><b id="loadB"></b></div><span id="loadN"></span></section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
